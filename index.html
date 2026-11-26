@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d09">
+  <meta name="description" content="Criatório AJM — aves ornamentais, ovos férteis, produtos e conhecimento. Então Buenas!">
+  <title>Criatório AJM | Então Buenas!</title>
+  <style>
+    :root{
+      --bg:#0b0907;--surface:#17120d;--surface2:#21180f;--gold:#c99a43;
+      --gold2:#f0d18b;--text:#f7f0e5;--muted:#b8a991;--line:rgba(201,154,67,.25);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;min-height:100vh;color:var(--text);
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(128,83,30,.24),transparent 42%),
+        radial-gradient(ellipse at 0% 45%,rgba(86,54,22,.12),transparent 35%),var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    .page{width:min(100% - 30px,560px);margin:0 auto;padding:22px 0 30px}
+    .hero{
+      position:relative;overflow:hidden;text-align:center;padding:30px 22px 24px;
+      border:1px solid var(--line);border-radius:26px;
+      background:linear-gradient(155deg,rgba(48,35,21,.96),rgba(17,13,9,.98) 68%);
+      box-shadow:0 18px 50px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.04);
+    }
+    .hero:before{
+      content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+      background:radial-gradient(circle at 50% 5%,rgba(240,209,139,.22),transparent 45%);
+    }
+    .hero>*{position:relative}
+    .crest{
+      width:142px;height:142px;margin:0 auto 17px;border-radius:50%;overflow:hidden;
+      display:grid;place-items:center;border:2px solid var(--gold);
+      background:linear-gradient(145deg,#332516,#100c08);
+      box-shadow:0 0 0 6px rgba(201,154,67,.08),0 12px 35px rgba(0,0,0,.4);
+    }
+    .crest img{width:90%;height:90%;object-fit:contain}
+    .crest-fallback{font:700 2.1rem Georgia,serif;color:var(--gold2);letter-spacing:.08em}
+    h1{margin:0;color:var(--gold2);font:700 1.65rem Georgia,serif;letter-spacing:.12em}
+    .subhead{margin:8px 0 0;color:var(--gold);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+    .bio{max-width:420px;margin:18px auto 0;color:#ded2c1;font-size:.91rem;line-height:1.65}
+    .motto{margin:12px 0 0;color:var(--gold2);font:italic 1rem Georgia,serif}
+    .socials{display:flex;justify-content:center;gap:12px;margin-top:20px}
+    .social{
+      width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
+      border:1px solid var(--line);background:rgba(201,154,67,.09);
+      color:var(--gold2);font-weight:700;font-size:.9rem;transition:.18s;
+    }
+    .social:hover{background:rgba(201,154,67,.2);transform:translateY(-2px)}
+    .section{margin-top:25px}
+    .section-heading{display:flex;align-items:center;gap:12px;margin:0 2px 12px}
+    .section-heading span{color:var(--gold);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+    .section-heading:after{content:"";height:1px;flex:1;background:var(--line)}
+    .links{display:grid;gap:10px}
+    .link{
+      min-height:69px;display:flex;align-items:center;gap:14px;padding:13px 16px;
+      border:1px solid var(--line);border-radius:16px;
+      background:linear-gradient(110deg,rgba(39,29,19,.98),rgba(21,16,11,.98));
+      box-shadow:0 8px 22px rgba(0,0,0,.2);transition:transform .18s,border-color .18s,background .18s;
+    }
+    .link:hover{transform:translateY(-2px);border-color:rgba(240,209,139,.7);background:linear-gradient(110deg,#3a2a18,#21180f)}
+    .link.primary{
+      background:linear-gradient(105deg,#d3a64e,#8c6429);border-color:#e5bd6e;color:#1b1308;
+      box-shadow:0 9px 28px rgba(201,154,67,.18);
+    }
+    .link.primary .iconbox{background:rgba(30,20,8,.12);color:#211506}
+    .link.primary .detail{color:#382710}
+    .iconbox{
+      width:41px;height:41px;flex:0 0 41px;display:grid;place-items:center;border-radius:12px;
+      background:rgba(201,154,67,.12);color:var(--gold2);font-size:1.2rem;
+    }
+    .linktext{flex:1;min-width:0}
+    .name{display:block;font-size:.93rem;font-weight:750;line-height:1.25}
+    .detail{display:block;margin-top:4px;color:var(--muted);font-size:.73rem;line-height:1.35}
+    .chevron{color:var(--gold);font-size:1.45rem;line-height:1}
+    .primary .chevron{color:#241908}
+    .about{
+      margin-top:24px;padding:21px 20px;text-align:center;border:1px solid var(--line);
+      border-radius:18px;background:linear-gradient(145deg,rgba(37,27,18,.92),rgba(17,13,9,.95));
+    }
+    .about h2{margin:0 0 9px;color:var(--gold2);font:1.15rem Georgia,serif}
+    .about p{margin:0;color:#d0c2b0;font-size:.83rem;line-height:1.7}
+    footer{text-align:center;padding:23px 10px 4px}
+    .footer-motto{color:var(--gold2);font:italic 1.12rem Georgia,serif}
+    .location{margin-top:9px;color:var(--muted);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+    .copyright{margin-top:17px;color:#74685a;font-size:.65rem}
+    @media(min-width:600px){.page{padding-top:38px}.hero{padding-top:38px}.crest{width:154px;height:154px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+  </style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="crest">
+      <img src="criatorio_ajm_logo_transparente.png" alt="Logo oficial do Criatório AJM"
+        onerror="this.style.display='none';this.parentElement.innerHTML='<span class=&quot;crest-fallback&quot;>AJM</span>'">
+    </div>
+    <h1>CRIATÓRIO AJM</h1>
+    <p class="subhead">Aves ornamentais • Criação • Conhecimento</p>
+    <p class="bio">Tradição, dedicação e paixão pela criação. Conheça nossos canais, acompanhe os projetos e encontre conteúdos para quem vive o universo das aves.</p>
+    <p class="motto">Então Buenas! Nas, nas, nas!</p>
+    <div class="socials" aria-label="Redes e contato">
+      <a class="social" href="https://www.instagram.com/espaco_independencia364?igsh=d3ZseHFvc2l4am5t" target="_blank" rel="noopener noreferrer" aria-label="Instagram Espaço Independência 364">IG</a>
+      <a class="social" href="https://wa.me/555180334613" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp André">WA</a>
+      <a class="social" href="https://www.mercadolivre.com.br/social/andrelacourt/lists" target="_blank" rel="noopener noreferrer" aria-label="Mercado Livre">ML</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-heading"><span>Conecte-se com a gente</span></div>
+    <nav class="links" aria-label="Canais principais">
+      <a class="link primary" href="https://wa.me/555180334613" target="_blank" rel="noopener noreferrer">
+        <span class="iconbox">🥚</span><span class="linktext"><span class="name">Comprar ovos férteis</span><span class="detail">Consulte disponibilidade e condições</span></span><span class="chevron">›</span>
+      </a>
+      <a class="link" href="https://chat.whatsapp.com/L6qou7aaJ6p7s7z0yCcJfk" target="_blank" rel="noopener noreferrer">
+        <span class="iconbox">👥</span><span class="linktext"><span class="name">Amigos do Então Buenas!</span><span class="detail">Participe do nosso grupo no WhatsApp</span></span><span class="chevron">›</span>
+      </a>
+      <a class="link" href="https://www.mercadolivre.com.br/social/andrelacourt/lists" target="_blank" rel="noopener noreferrer">
+        <span class="iconbox">🛒</span><span class="linktext"><span class="name">Vitrine Mercado Livre</span><span class="detail">Confira nossa seleção de produtos</span></span><span class="chevron">›</span>
+      </a>
+      <a class="link" href="https://collshp.com/jqhamkr4z7709?share_channel_code=1&amp;view=storefront" target="_blank" rel="noopener noreferrer">
+        <span class="iconbox">🏷</span><span class="linktext"><span class="name">Vitrine Shopee</span><span class="detail">Acesse nossa loja</span></span><span class="chevron">›</span>
+      </a>
+      
+      <a class="link" href="https://www.instagram.com/espaco_independencia364?igsh=d3ZseHFvc2l4am5t" target="_blank" rel="noopener noreferrer">
+        <span class="iconbox">🏡</span><span class="linktext"><span class="name">Espaço Independência 364</span><span class="detail">Instagram oficial do nosso espaço</span></span><span class="chevron">›</span>
+      </a>
+      <a class="link" href="https://www.instagram.com/moveisrusticosdestak/" target="_blank" rel="noopener noreferrer">
+        <span class="iconbox">🪵</span><span class="linktext"><span class="name">Destak Móveis Rústicos</span><span class="detail">Instagram oficial da Destak</span></span><span class="chevron">›</span>
+      </a>
+      <a class="link" href="https://www.instagram.com/lacourtagencia/" target="_blank" rel="noopener noreferrer">
+        <span class="iconbox">✦</span><span class="linktext"><span class="name">Lacourt Agência</span><span class="detail">Conheça a página oficial da agência</span></span><span class="chevron">›</span>
+      </a>
+      <a class="link" href="https://wa.me/555180334613" target="_blank" rel="noopener noreferrer">
+        <span class="iconbox">💬</span><span class="linktext"><span class="name">Fale com André</span><span class="detail">Atendimento direto pelo WhatsApp</span></span><span class="chevron">›</span>
+      </a>
+    </nav>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><span>E-books e guias AJM</span></div>
+    <nav class="links" aria-label="E-books e guias">
+      <a class="link" href="https://pay.cakto.com.br/3dapjyq_1361401" target="_blank" rel="noopener noreferrer"><span class="iconbox">🩺</span><span class="linktext"><span class="name">Doenças de Aves</span><span class="detail">Informações e orientações sobre saúde das aves</span></span><span class="chevron">›</span></a>
+      <a class="link" href="https://pay.cakto.com.br/35hk4i7_1358571" target="_blank" rel="noopener noreferrer"><span class="iconbox">📦</span><span class="linktext"><span class="name">Como Enviar Ovos para Todo o Brasil</span><span class="detail">Guia sobre preparação e envio de ovos</span></span><span class="chevron">›</span></a>
+      <a class="link" href="https://pay.cakto.com.br/oik3qg3_1352397" target="_blank" rel="noopener noreferrer"><span class="iconbox">🌡</span><span class="linktext"><span class="name">Regulagem de Termostatos</span><span class="detail">Aprenda a regular seus controladores</span></span><span class="chevron">›</span></a>
+      <a class="link" href="https://pay.cakto.com.br/wftxhvz_1282263" target="_blank" rel="noopener noreferrer"><span class="iconbox">🐣</span><span class="linktext"><span class="name">Manejo de Pintinhos</span><span class="detail">Cuidados nas primeiras fases de vida</span></span><span class="chevron">›</span></a>
+      <a class="link" href="https://pay.cakto.com.br/3f6t8hd_1286301" target="_blank" rel="noopener noreferrer"><span class="iconbox">🐓</span><span class="linktext"><span class="name">Manejo e Criação de Aves</span><span class="detail">Conteúdo prático para o criador</span></span><span class="chevron">›</span></a>
+      <a class="link" href="https://pay.cakto.com.br/wt7rts8_1286314" target="_blank" rel="noopener noreferrer"><span class="iconbox">🥚</span><span class="linktext"><span class="name">Guia para Incubação</span><span class="detail">Orientações para o processo de incubação</span></span><span class="chevron">›</span></a>
+    </nav>
+  </section>
+
+  <section class="about">
+    <h2>Sobre o Criatório AJM</h2>
+    <p>Um espaço dedicado à criação de aves, à troca de experiências e à valorização de quem compartilha essa paixão. Entre em contato para consultar produtos, conteúdos e disponibilidade.</p>
+  </section>
+
+  <footer>
+    <div class="footer-motto">Então Buenas! Nas, nas, nas!</div>
+    <div class="location">Portão • Rio Grande do Sul</div>
+    <div class="copyright">© <span id="year"></span> Criatório AJM. Todos os direitos reservados.</div>
+  </footer>
+</main>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
